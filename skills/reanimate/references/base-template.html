@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reanimate Preview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background-color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #scene { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <script>
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+    const PRNG_SEED = 4217;
+    const MAX_DPR = 2;
+    const LOOP_DURATION = 5.0;
+
+    function createRng(seed = PRNG_SEED) {
+      let state = (seed >>> 0) || 1;
+      return function next() {
+        state = (state * 16807) % 2147483647;
+        return (state - 1) / 2147483646;
+      };
+    }
+
+    let width = 0, height = 0, dpr = 1;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initScene() {}
+    const startTime = performance.now();
+    function render(now) {
+      const elapsedSec = (now - startTime) / 1000;
+      const loopT = (elapsedSec % LOOP_DURATION) / LOOP_DURATION;
+      ctx.clearRect(0, 0, width, height);
+      requestAnimationFrame(render);
+    }
+
+    initScene();
+    resize();
+    window.addEventListener("resize", resize);
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReanimateDeterministicMotionSpec",
+  "type": "object",
+  "required": [
+    "specVersion",
+    "renderStack",
+    "prngSeed",
+    "timing",
+    "viewport",
+    "palette",
+    "layers"
+  ],
+  "properties": {
+    "specVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "renderStack": {
+      "type": "string",
+      "enum": [
+        "canvas-2d",
+        "html-css",
+        "html-css-plus-canvas-bg"
+      ]
+    },
+    "prngSeed": {
+      "type": "integer",
+      "default": 4217
+    },
+    "timing": {
+      "type": "object",
+      "required": [
+        "loopDurationSec",
+        "seamlessLoop"
+      ],
+      "properties": {
+        "loopDurationSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "seamlessLoop": {
+          "type": "boolean"
+        },
+        "primaryCurves": {
+          "type": "array"
+        },
+        "scrollSpeeds": {
+          "type": "array"
+        }
+      }
+    },
+    "viewport": {
+      "type": "object",
+      "required": [
+        "backgroundColor",
+        "aspectRatioHint"
+      ],
+      "properties": {
+        "backgroundColor": {
+          "type": "string"
+        },
+        "aspectRatioHint": {
+          "type": "string"
+        },
+        "maxDpr": {
+          "type": "number",
+          "default": 2
+        },
+        "keyAnchors": {
+          "type": "object"
+        }
+      }
+    },
+    "palette": {
+      "type": "array"
+    },
+    "typography": {
+      "type": "object"
+    },
+    "layers": {
+      "type": "array"
+    },
+    "uiChrome": {
+      "type": "object"
+    }
+  }
+}
